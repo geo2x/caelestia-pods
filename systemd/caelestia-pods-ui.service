@@ -1,0 +1,24 @@
+[Unit]
+Description=Caelestia Pods card
+Documentation=https://github.com/geo2x/caelestia-pods
+After=graphical-session.target caelestia-podsd.service
+Wants=caelestia-podsd.service
+PartOf=graphical-session.target
+
+[Service]
+ExecStart=/usr/bin/qs -c caelestia-pods -n
+Restart=on-failure
+RestartSec=3
+
+# The card talks to Wayland, Hyprland and the daemon over Unix sockets. Nothing else.
+RestrictAddressFamilies=AF_UNIX
+PrivateNetwork=yes
+PrivateUsers=yes
+NoNewPrivileges=yes
+LockPersonality=yes
+RestrictSUIDSGID=yes
+RestrictNamespaces=yes
+SystemCallArchitectures=native
+
+[Install]
+WantedBy=graphical-session.target

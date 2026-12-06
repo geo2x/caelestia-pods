@@ -1,0 +1,39 @@
+[Unit]
+Description=Caelestia Pods daemon
+Documentation=https://github.com/geo2x/caelestia-pods
+PartOf=graphical-session.target
+
+[Service]
+ExecStart=%h/.local/bin/caelestia-podsd
+Restart=on-failure
+RestartSec=3
+
+# Bluetooth and local sockets only. No IP stack is reachable from here.
+RestrictAddressFamilies=AF_UNIX AF_BLUETOOTH
+PrivateUsers=yes
+PrivateTmp=yes
+PrivateDevices=yes
+ProtectSystem=strict
+ProtectHome=read-only
+ProtectKernelTunables=yes
+ProtectKernelModules=yes
+ProtectKernelLogs=yes
+ProtectControlGroups=yes
+ProtectClock=yes
+ProtectHostname=yes
+ProtectProc=invisible
+NoNewPrivileges=yes
+LockPersonality=yes
+MemoryDenyWriteExecute=yes
+RestrictRealtime=yes
+RestrictSUIDSGID=yes
+RestrictNamespaces=yes
+SystemCallArchitectures=native
+SystemCallFilter=@system-service
+SystemCallFilter=~@privileged @resources @mount
+UMask=0077
+RuntimeDirectory=caelestia-pods
+RuntimeDirectoryMode=0700
+
+[Install]
+WantedBy=graphical-session.target
